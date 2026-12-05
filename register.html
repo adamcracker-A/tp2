@@ -3,9 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>register</title>
 </head>
 <body>
-    
+    <form id="register" action="register.html" method="post" novalidate>
+
+        <label for="nom">nom</label>
+        <input id="nom" name="nom" type="text" placeholder="nom" required>
+        <small class="erreur" id="err-nom"></small>
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="email" required>
+        <small class="erreur" id="err-email"></small>
+
+        <label for="password">password</label>
+        <input id="password" name="password" type="password" placeholder="password" minlength="8" required>
+        <small class="erreur" id="err-password"></small>
+
+        <button type="submit">confirmer</button>
+        <button><a href="login.html">revenir a log-in</a></button>
+    </form>
+    <script src="js/validation.js"></script>
 </body>
 </html>

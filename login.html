@@ -6,6 +6,19 @@
     <title>tp2</title>
 </head>
 <body>
-    
+    <form id="connexion" action="dashboard.html" method="post" novalidate>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="email" required><br>
+        <small class="erreur" id="err-email"></small><br>
+
+        <label for="password">password</label>
+        <input id="password" name="password" type="password" placeholder="password" required><br>
+        <small class="erreur" id="err-password"></small><br>
+
+        <button type="button" onclick="ValidateLogin()">Se connecter</button>
+        <button><a href="register.html">register</a></button>
+
+    </form>
+    <script src="js/validation.js"></script>
 </body>
 </html>

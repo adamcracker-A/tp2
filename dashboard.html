@@ -1,11 +1,134 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
 </head>
 <body>
-    
+
+    <header>
+        <h1>Dashboard</h1>
+        <a href="login.html">Déconnexion</a>
+    </header>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#statistiques">Statistiques</a>
+        <a href="#graphiques">Graphiques</a>
+        <a href="#inscriptions">Inscriptions</a>
+    </nav>
+
+    <main id="accueil">
+
+        <h2>Tableau de bord</h2>
+
+        <!-- Cartes statistiques -->
+        <section class="cartes" id="statistiques">
+
+            <article class="carte">
+                <h3>Étudiants</h3>
+                <p>124</p>
+            </article>
+
+            <article class="carte">
+                <h3>Présence</h3>
+                <p>92 %</p>
+            </article>
+
+            <article class="carte">
+                <h3>Moyenne</h3>
+                <p>13,4</p>
+            </article>
+
+            <article class="carte">
+                <h3>TP rendus</h3>
+                <p>87 %</p>
+            </article>
+
+        </section>
+
+        <!-- Graphiques -->
+        <section class="graphiques" id="graphiques">
+
+            <div class="graphique">
+                <h3>Inscriptions par mois</h3>
+                <canvas id="graph-inscriptions"></canvas>
+            </div>
+
+            <div class="graphique">
+                <h3>Répartition par filière</h3>
+                <canvas id="graph-filieres"></canvas>
+            </div>
+
+        </section>
+
+        <!-- Tableau -->
+        <section class="tableau" id="inscriptions">
+
+            <h2>Les 5 dernières inscriptions</h2>
+
+            <table>
+
+                <caption>Liste des dernières inscriptions</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Nom</th>
+                        <th scope="col">E-mail</th>
+                        <th scope="col">Filière</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Adam</td>
+                        <td>adam@email.com</td>
+                        <td>Développement Digital</td>
+                        <td>01/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Ahmed</td>
+                        <td>ahmed@email.com</td>
+                        <td>Data</td>
+                        <td>02/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sara</td>
+                        <td>sara@email.com</td>
+                        <td>Intelligence Artificielle</td>
+                        <td>03/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Youssef</td>
+                        <td>youssef@email.com</td>
+                        <td>Développement Digital</td>
+                        <td>04/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Salma</td>
+                        <td>salma@email.com</td>
+                        <td>Data</td>
+                        <td>05/12/2026</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
 </body>
 </html>

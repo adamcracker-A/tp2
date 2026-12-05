@@ -1,47 +1,87 @@
-// Fonction commune demandée dans le TP.
+
 function verifier(champ, message) {
-  document.querySelector(`#err-${champ.id}`).textContent = message;
-  champ.setAttribute("aria-invalid", message ? "true" : "false");
-  return message === "";
+    document.querySelector(`#err-${champ.id}`).textContent = message;
+
+    champ.setAttribute("aria-invalid", message ? "true" : "false");
+
+    return message === "";
 }
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const passwordRegex = /^(?=.*\d).{8,}$/;
 
-const loginForm = document.querySelector("#connexion");
-if (loginForm) {
-  loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
+// CONNEXION
+const connexion = document.querySelector("#connexion");
 
-    const email = loginForm.querySelector("#email");
-    const password = loginForm.querySelector("#password");
+if (connexion) {
+    connexion.addEventListener("submit", function(e) {
+        e.preventDefault();
 
-    const emailValid = verifier(email, emailRegex.test(email.value.trim()) ? "" : "Adresse e-mail invalide");
-    const passwordValid = verifier(password, password.value.length > 0 ? "" : "Veuillez saisir votre mot de passe");
+        const email = connexion.querySelector("#email");
+        const password = connexion.querySelector("#password");
 
-    if (emailValid && passwordValid) {
-      window.location.href = "dashboard.html";
-    }
-  });
+        const validEmail = verifier(
+            email,
+            emailRegex.test(email.value.trim())
+                ? ""
+                : "Adresse e-mail invalide"
+        );
+
+        const validPassword = verifier(
+            password,
+            passwordRegex.test(password.value)
+                ? ""
+                : "8 caractères minimum, dont un chiffre"
+        );
+
+        if (validEmail && validPassword) {
+            window.location.href = "dashboard.html";
+        }
+    });
 }
 
-const registerForm = document.querySelector("#inscription");
-if (registerForm) {
-  registerForm.addEventListener("submit", (e) => {
-    e.preventDefault();
+// INSCRIPTION
+const inscription = document.querySelector("#inscription");
 
-    const nom = registerForm.querySelector("#nom");
-    const email = registerForm.querySelector("#email");
-    const password = registerForm.querySelector("#password");
-    const confirmation = registerForm.querySelector("#confirmation");
+if (inscription) {
+    inscription.addEventListener("submit", function(e) {
+        e.preventDefault();
 
-    const nomValid = verifier(nom, nom.value.trim().length >= 2 ? "" : "Le nom doit contenir au moins 2 caractères");
-    const emailValid = verifier(email, emailRegex.test(email.value.trim()) ? "" : "Adresse e-mail invalide");
-    const passwordValid = verifier(password, passwordRegex.test(password.value) ? "" : "8 caractères minimum, dont un chiffre");
-    const confirmationValid = verifier(confirmation, confirmation.value === password.value && confirmation.value !== "" ? "" : "Les mots de passe ne correspondent pas");
+        const nom = inscription.querySelector("#nom");
+        const email = inscription.querySelector("#email");
+        const password = inscription.querySelector("#password");
+        const confirmation = inscription.querySelector("#confirmation");
 
-    if (nomValid && emailValid && passwordValid && confirmationValid) {
-      window.location.href = "dashboard.html";
-    }
-  });
+        const validNom = verifier(
+            nom,
+            nom.value.trim().length >= 2
+                ? ""
+                : "Le nom doit contenir au moins 2 caractères"
+        );
+
+        const validEmail = verifier(
+            email,
+            emailRegex.test(email.value.trim())
+                ? ""
+                : "Adresse e-mail invalide"
+        );
+
+        const validPassword = verifier(
+            password,
+            passwordRegex.test(password.value)
+                ? ""
+                : "8 caractères minimum, dont un chiffre"
+        );
+
+        const validConfirmation = verifier(
+            confirmation,
+            confirmation.value === password.value && confirmation.value !== ""
+                ? ""
+                : "Les mots de passe ne correspondent pas"
+        );
+
+        if (validNom && validEmail && validPassword && validConfirmation) {
+            window.location.href = "dashboard.html";
+        }
+    });
 }

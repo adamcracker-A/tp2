@@ -3,22 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tp2</title>
+    <title>TP2</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/validation.js" defer></script>
 </head>
 <body>
-    <form id="connexion" action="dashboard.html" method="post" novalidate>
-        <label for="email">E-mail</label>
-        <input id="email" name="email" type="email" placeholder="email" required><br>
-        <small class="erreur" id="err-email"></small><br>
+    <form id="connexion" novalidate>
 
-        <label for="password">password</label>
-        <input id="password" name="password" type="password" placeholder="password" required><br>
-        <small class="erreur" id="err-password"></small><br>
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email"
+           autocomplete="email" required>
+    <small class="erreur" id="err-email"></small>
 
-        <button type="button" onclick="ValidateLogin()">Se connecter</button>
-        <button><a href="register.html">register</a></button>
+    <label for="password">Mot de passe</label>
+    <input id="password" name="password" type="password"
+           autocomplete="current-password" required>
+    <small class="erreur" id="err-password"></small>
 
-    </form>
+    <button type="submit">Se connecter</button>
+
+    <a href="register.html">Créer un compte</a>
+
+</form>
     <script src="js/validation.js"></script>
 </body>
 </html>

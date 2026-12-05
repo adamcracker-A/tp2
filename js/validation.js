@@ -79,7 +79,6 @@ if (inscription) {
                 ? ""
                 : "Les mots de passe ne correspondent pas"
         );
-
         if (validNom && validEmail && validPassword && validConfirmation) {
             window.location.href = "dashboard.html";
         }
